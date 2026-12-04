@@ -1,0 +1,32 @@
+# Data
+pandas
+numpy
+pyarrow
+
+# Statistics
+scipy
+statsmodels
+
+# Machine learning
+scikit-learn
+lightgbm
+xgboost
+
+# Uplift modelling
+causalml
+scikit-uplift
+
+# Explainability
+shap
+
+# Charts
+matplotlib
+seaborn
+
+# Notebooks + config
+jupyter
+pyyaml
+
+# Code quality
+pytest
+ruff

@@ -1,0 +1,21 @@
+# All project settings live here.
+
+data:
+  url: https://huggingface.co/datasets/criteo/criteo-uplift/resolve/main/criteo-research-uplift-v2.1.csv.gz
+  raw_file: data/raw/criteo_uplift.csv.gz
+  full_file: data/processed/criteo.parquet
+  sample_file: data/processed/criteo_sample.parquet
+  sample_size: 500000
+
+columns:
+  features: [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11]
+  treatment: treatment
+  exposure: exposure
+  outcome: conversion
+  second_outcome: visit
+
+experiment:
+  expected_treatment_share: 0.85
+  alpha: 0.05
+
+seed: 42

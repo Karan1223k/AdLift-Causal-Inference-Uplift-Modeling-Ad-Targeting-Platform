@@ -1,0 +1,27 @@
+# Data (too big for git)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# MLflow / models
+mlruns/
+mlartifacts/
+models/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+.claude/
