@@ -41,6 +41,34 @@ uv pip install -e .
 
 On macOS, LightGBM also needs OpenMP: `brew install libomp`.
 
+## Using the model
+
+```bash
+python -m adlift.train                       # retrain, log to MLflow, promote if better
+mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse every training run
+uvicorn api.main:app --reload                # scoring API -> http://localhost:8000/docs
+python -m adlift.score users.parquet out.parquet    # score a whole file of users
+```
+
+Example request:
+
+```bash
+curl -X POST localhost:8000/score -H "Content-Type: application/json" \
+  -d '{"f0":12.6,"f1":10.06,"f2":8.21,"f3":4.68,"f4":10.28,"f5":4.12,"f6":-3.28,"f7":4.83,"f8":3.97,"f9":13.19,"f10":5.3,"f11":-0.17}'
+# {"uplift": 0.0004, "show_ad": false, "model_version": "..."}
+```
+
+Endpoints: `/score` (one user), `/score/batch` (up to 10,000 users), `/health`.
+
+**Docker** (after training, so `models/champion.*` exists):
+
+```bash
+docker build -t adlift .
+docker run -p 8000:8000 adlift
+```
+
+The image only contains LightGBM and the API (no training libraries), because the S-Learner is exported as a plain LightGBM text model.
+
 ## Progress
 
 See [PLAN.md](PLAN.md) for the full roadmap.
@@ -51,6 +79,6 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 3 – Models
 - [x] Phase 4 – Evaluate + explain
 - [x] Phase 5 – Profit
-- [ ] Phase 6 – Production
+- [x] Phase 6 – Production
 - [ ] Phase 7 – Monitoring
 - [ ] Phase 8 – Ship + document

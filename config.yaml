@@ -42,3 +42,18 @@ model:
     colsample_bytree: 0.8
     reg_lambda: 1.0
     verbose: -1
+
+# Phase 6: production training and serving.
+train:
+  model: s_learner          # the Phase 4 winner
+  outcome: visit            # learn from visits (16x more signal), judged on purchases
+  target_share: 0.42        # Phase 5: advertise to the top 42% of users
+  min_gain: 0.0             # a challenger must beat the champion's Qini by more than this
+
+mlflow:
+  tracking_uri: mlflow.db   # local SQLite file, the "training diary"
+  experiment: adlift-uplift
+
+serve:
+  champion_file: models/champion.json
+  max_batch: 10000          # most users one /score/batch call may send

@@ -1,0 +1,8 @@
+# Send Docker only what the image needs (the data alone is several GB).
+*
+!config.yaml
+!src/adlift/
+!api/
+!models/champion.json
+!models/champion.txt
+**/__pycache__

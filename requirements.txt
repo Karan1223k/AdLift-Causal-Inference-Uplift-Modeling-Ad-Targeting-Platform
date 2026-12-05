@@ -27,6 +27,12 @@ seaborn
 jupyter
 pyyaml
 
+# Production
+mlflow
+fastapi
+uvicorn[standard]
+httpx
+
 # Code quality
 pytest
 ruff
