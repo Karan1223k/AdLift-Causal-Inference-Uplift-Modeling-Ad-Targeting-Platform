@@ -48,7 +48,7 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 0 – Setup
 - [x] Phase 1 – Data
 - [x] Phase 2 – A/B test + causal
-- [ ] Phase 3 – Models
+- [x] Phase 3 – Models
 - [ ] Phase 4 – Evaluate + explain
 - [ ] Phase 5 – Profit
 - [ ] Phase 6 – Production
