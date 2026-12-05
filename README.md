@@ -49,8 +49,8 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 1 – Data
 - [x] Phase 2 – A/B test + causal
 - [x] Phase 3 – Models
-- [ ] Phase 4 – Evaluate + explain
-- [ ] Phase 5 – Profit
+- [x] Phase 4 – Evaluate + explain
+- [x] Phase 5 – Profit
 - [ ] Phase 6 – Production
 - [ ] Phase 7 – Monitoring
 - [ ] Phase 8 – Ship + document
