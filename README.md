@@ -48,6 +48,7 @@ python -m adlift.train                       # retrain, log to MLflow, promote i
 mlflow ui --backend-store-uri sqlite:///mlflow.db   # browse every training run
 uvicorn api.main:app --reload                # scoring API -> http://localhost:8000/docs
 python -m adlift.score users.parquet out.parquet    # score a whole file of users
+python -m adlift.monitor week.parquet --retrain     # drift checks, retrain if needed
 ```
 
 Example request:
@@ -80,5 +81,5 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 4 – Evaluate + explain
 - [x] Phase 5 – Profit
 - [x] Phase 6 – Production
-- [ ] Phase 7 – Monitoring
+- [x] Phase 7 – Monitoring
 - [ ] Phase 8 – Ship + document

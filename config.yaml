@@ -57,3 +57,13 @@ mlflow:
 serve:
   champion_file: models/champion.json
   max_batch: 10000          # most users one /score/batch call may send
+
+# Phase 7: monitoring.
+monitor:
+  holdout_share: 0.05       # users permanently kept without ads, chosen at random
+  reference_size: 500000    # training users used as "what normal looks like"
+  psi_warn: 0.10            # PSI below 0.10 = stable, 0.10-0.25 = watch, above 0.25 = drifted
+  psi_alert: 0.25
+  out_of_range_alert: 0.01  # >1% of values never seen in training = probably a data bug
+  share_tolerance: 0.05    # targeting more than 5 pts above/below 42% changes the ad budget
+  perf_alpha: 0.01          # how sure we must be that targeted uplift fell before alerting
