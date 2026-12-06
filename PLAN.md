@@ -97,8 +97,8 @@
 ## Phase 8 – Ship + document
 **Goal:** a finished, portfolio-ready project.
 - GitHub Actions: Ruff, Pytest, smoke training, Docker build
-- Deploy to Azure, load test with Locust (p95 latency)
-- Dashboard (Qini + profit curves)
+- Live dashboard on Streamlit Cloud (Qini + profit curves)
+- API not hosted (free Docker hosting has dried up). CI builds and tests the container on every push instead.
 - Model card, stakeholder memo, architecture diagram, API docs
 
 **Files:** `.github/workflows/ci.yml`, `reports/model_card.md`, `reports/memo.md`

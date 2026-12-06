@@ -143,7 +143,11 @@ The image is small on purpose. It only has LightGBM and the API, with no trainin
 
 ## The API
 
-Open **http://localhost:8000/docs** for a page where you can try every endpoint in the browser.
+The API isn't hosted online. Free Docker hosting has mostly dried up, and paying to keep a demo running didn't seem worth it.
+
+It's still tested for real, though. On every push, CI builds the Docker image, starts it, and sends it actual requests (see below).
+
+To try it yourself, run it locally (step 3 or 5 above). Then open **http://localhost:8000/docs** for a page where you can try every endpoint in the browser.
 
 | Endpoint | What it does |
 |---|---|
@@ -223,7 +227,7 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 5 – Profit
 - [x] Phase 6 – Production
 - [x] Phase 7 – Monitoring
-- [ ] Phase 8 – Ship + document (CI, docs and live dashboard done, API deployment still to come)
+- [x] Phase 8 – Ship + document
 
 ## Data
 
