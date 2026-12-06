@@ -140,3 +140,23 @@ def test_empty_and_oversized_batches_are_rejected(client):
     assert client.post("/score/batch", json={"users": []}).status_code == 422
     too_many = [USER] * (CFG["serve"]["max_batch"] + 1)
     assert client.post("/score/batch", json={"users": too_many}).status_code == 413
+
+
+# --- end-to-end training ------------------------------------------------------------------
+
+def test_training_end_to_end(tmp_path, monkeypatch):
+    """Fake splits -> train -> champion saved; training again with no gain keeps it."""
+    from adlift.data import write_fake_splits
+    from adlift.train import train
+
+    cfg = {**FAST, "split": {**CFG["split"], "dir": str(tmp_path / "splits")},
+           "mlflow": {**CFG["mlflow"], "tracking_uri": str(tmp_path / "mlflow.db")},
+           "serve": {**CFG["serve"], "champion_file": str(tmp_path / "models" / "champion.json")}}
+    write_fake_splits(20_000, cfg)
+    monkeypatch.chdir(tmp_path)
+
+    first = train(cfg)
+    assert first["promoted"] and first["valid_qini"] > 0.05
+    assert not train(cfg)["promoted"]  # same data, same seed -> not better -> champion kept
+    scorer = Scorer.load(tmp_path / "models" / "champion.json")
+    assert scorer.version == first["run_id"]

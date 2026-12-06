@@ -63,7 +63,7 @@ def setup_mlflow(cfg: dict) -> None:
     mlflow.set_tracking_uri(f"sqlite:///{db}")
     name = cfg["mlflow"]["experiment"]
     if mlflow.get_experiment_by_name(name) is None:
-        mlflow.create_experiment(name, artifact_location=(ROOT / "mlartifacts").as_uri())
+        mlflow.create_experiment(name, artifact_location=(db.parent / "mlartifacts").as_uri())
     mlflow.set_experiment(name)
 
 

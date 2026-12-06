@@ -1,0 +1,66 @@
+# Runs on every push: is the code tidy, do the tests pass, does training work,
+# and does the Docker image build and answer requests?
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Lint + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install uv
+          uv pip install --system -r requirements.txt
+          uv pip install --system -e .
+      - name: Ruff
+        run: ruff check src tests api
+      - name: Pytest
+        run: pytest -q
+        env:
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+
+  docker:
+    name: Train + Docker smoke test
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install uv
+          uv pip install --system -r requirements.txt
+          uv pip install --system -e .
+      # The real dataset is 300 MB, so CI trains on synthetic users with the same columns.
+      - name: Smoke training on fake data
+        run: |
+          python -m adlift.data --fake 200000
+          python -m adlift.train
+        env:
+          MLFLOW_DISABLE_AGENT_HINT: "1"
+      - name: Build image
+        run: docker build -t adlift .
+      - name: Start the API and send requests
+        run: |
+          docker run -d -p 8000:8000 --name api adlift
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          curl -sf localhost:8000/health | grep '"status":"ok"'
+          curl -sf -X POST localhost:8000/score -H "Content-Type: application/json" \
+            -d '{"f0":1,"f1":0,"f2":0,"f3":0,"f4":0,"f5":0,"f6":0,"f7":0,"f8":0,"f9":0,"f10":0,"f11":0}' \
+            | grep '"show_ad"'
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST localhost:8000/score \
+            -H "Content-Type: application/json" -d '{"f0":"oops"}')
+          test "$code" = "422"
+      - name: Container logs
+        if: always()
+        run: docker logs api || true
