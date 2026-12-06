@@ -116,7 +116,17 @@ python -m adlift.monitor week.parquet --retrain     # weekly health check
 mlflow ui --backend-store-uri sqlite:///mlflow.db   # see every training run
 ```
 
-### 4. Or use Docker
+### 4. Open the dashboard
+
+```bash
+streamlit run dashboard/app.py    # opens http://localhost:8501
+```
+
+Five tabs: the headline numbers, the A/B test, who to target, a **profit simulator** (put in your own costs and see how many people to target), and model health.
+
+It only reads a few small CSV files in `dashboard/data/` (about 40 KB), so it works without the big dataset. To rebuild them from fresh results, run `python dashboard/export.py`.
+
+### 5. Or use Docker
 
 ```bash
 docker build -t adlift .
@@ -175,6 +185,7 @@ config.yaml        every setting in one place
 notebooks/         the analysis, one per phase, explained in plain English
 src/adlift/        the reusable code (data, stats, models, profit, train, score, monitor)
 api/               the scoring service
+dashboard/         Streamlit dashboard + the small CSVs it reads
 tests/             60 tests
 reports/           short write-ups and charts, plus the model card and memo
 Dockerfile         the production image
@@ -208,7 +219,7 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 5 – Profit
 - [x] Phase 6 – Production
 - [x] Phase 7 – Monitoring
-- [ ] Phase 8 – Ship + document (CI and docs done, dashboard and deployment still to come)
+- [ ] Phase 8 – Ship + document (CI, docs and dashboard done, deployment still to come)
 
 ## Data
 

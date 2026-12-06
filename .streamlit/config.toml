@@ -1,0 +1,3 @@
+# Dashboard colours: match the charts' blue instead of Streamlit's default red.
+[theme]
+primaryColor = "#257de0"
