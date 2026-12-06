@@ -12,6 +12,8 @@ AdLift asks a slightly different question:
 
 Then it spends the budget only on those people.
 
+**[Open the live dashboard →](https://adlift-uplift.streamlit.app)** (if it's asleep, click the button and give it about 30 seconds)
+
 ---
 
 ## The short version
@@ -118,6 +120,8 @@ mlflow ui --backend-store-uri sqlite:///mlflow.db   # see every training run
 
 ### 4. Open the dashboard
 
+It's online at **[adlift-uplift.streamlit.app](https://adlift-uplift.streamlit.app)**. Or run it yourself:
+
 ```bash
 streamlit run dashboard/app.py    # opens http://localhost:8501
 ```
@@ -219,7 +223,7 @@ See [PLAN.md](PLAN.md) for the full roadmap.
 - [x] Phase 5 – Profit
 - [x] Phase 6 – Production
 - [x] Phase 7 – Monitoring
-- [ ] Phase 8 – Ship + document (CI, docs and dashboard done, deployment still to come)
+- [ ] Phase 8 – Ship + document (CI, docs and live dashboard done, API deployment still to come)
 
 ## Data
 
